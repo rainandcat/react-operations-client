@@ -1,5 +1,7 @@
 # React Operations Client
 
+[Operations Backend](https://github.com/rainandcat/operations-backend) · [React Operations Manager](https://github.com/rainandcat/react-operations-manager) · [HTTP integration branch](https://github.com/rainandcat/react-operations-client/tree/integration/operations-http)
+
 A React + TypeScript portfolio app with a public Spot market notebook and a separate fictional account experience. Market data comes from keyless Binance endpoints; wallet, activity, notifications and authentication remain local mocks. This is an unofficial, read-only product.
 
 ## Explore
