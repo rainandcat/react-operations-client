@@ -1,3 +1,4 @@
+import { useHttp } from '@/services/httpTransport';
 import { formatDate } from '@/i18n';
 import { translate, localize, useLocale } from '@/i18n';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -39,18 +40,20 @@ export default function WalletOverviewPage() {
             <p className="eyebrow">{translate('Fictional snapshot')}</p>
             <h2>{translate('Account at a glance')}</h2>
           </div>
-          <div className="activity-field">
-            <label htmlFor="overview-demo">{translate('Demo state')}</label>
-            <select
-              id="overview-demo"
-              value={scenario === 'unavailable' ? 'error' : scenario}
-              onChange={(event) => setScenario(event.target.value)}
-            >
-              <option value="normal">{translate('Normal')}</option>
-              <option value="empty">{translate('Empty')}</option>
-              <option value="error">{translate('Service error')}</option>
-            </select>
-          </div>
+          {!useHttp && (
+            <div className="activity-field">
+              <label htmlFor="overview-demo">{translate('Demo state')}</label>
+              <select
+                id="overview-demo"
+                value={scenario === 'unavailable' ? 'error' : scenario}
+                onChange={(event) => setScenario(event.target.value)}
+              >
+                <option value="normal">{translate('Normal')}</option>
+                <option value="empty">{translate('Empty')}</option>
+                <option value="error">{translate('Service error')}</option>
+              </select>
+            </div>
+          )}
         </div>
         {query.isPending && (
           <p className="activity-message" role="status">

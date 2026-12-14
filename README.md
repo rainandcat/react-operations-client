@@ -2,7 +2,7 @@
 
 [Operations Backend](https://github.com/rainandcat/operations-backend) · [React Operations Manager](https://github.com/rainandcat/react-operations-manager) · [HTTP integration branch](https://github.com/rainandcat/react-operations-client/tree/integration/operations-http)
 
-A React + TypeScript portfolio app with a public Spot market notebook and a separate fictional account experience. Market data comes from keyless Binance endpoints; wallet, activity, notifications and authentication remain local mocks. This is an unofficial, read-only product.
+A React + TypeScript portfolio app with a public Spot market notebook and a separate fictional account experience. Market data comes from keyless Binance endpoints; wallet, activity, notifications and authentication use local mocks by default. This is an unofficial, read-only product.
 
 ## Explore
 
@@ -97,4 +97,8 @@ It builds and opens production preview on port 4175, connects to public data and
 
 ## Limits
 
-No keys, account integration, orders, order book, token refresh or official affiliation. Mock wallet data is unrelated to public prices. Notifications remain read-only. Remote CI results, production market connectivity, performance benchmarks, physical-device and Safari verification remain unconfirmed here. No leftward historical pagination; charts show bounded recent history. Visible tabs each own their connection without cross-tab leadership. Static hosting must rewrite app routes to `index.html`.
+No exchange keys, trading accounts, orders, order book, token refresh or official affiliation. Mock wallet data is unrelated to public prices. Notifications remain read-only. Remote CI results, production market connectivity, performance benchmarks, physical-device and Safari verification remain unconfirmed here. No leftward historical pagination; charts show bounded recent history. Visible tabs each own their connection without cross-tab leadership. Static hosting must rewrite app routes to `index.html`.
+
+## Local API mode
+
+Set `VITE_OPERATIONS_API=true` before running the development server. Follow the [backend HTTPS setup](https://github.com/rainandcat/operations-backend#連接兩個-react-網站) for the trusted certificate and proxy. Leave the flag unset for the standalone mock demo. In API mode the two sites share SQL Server records. Review decisions persist after reload and create a notification for the affected member.

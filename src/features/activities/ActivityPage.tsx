@@ -1,3 +1,4 @@
+import { useHttp } from '@/services/httpTransport';
 import { formatDate } from '@/i18n';
 import { translate, localize, useLocale } from '@/i18n';
 import { useEffect } from 'react';
@@ -94,24 +95,26 @@ export default function ActivityPage() {
               <option value="oldest">{translate('Oldest first')}</option>
             </select>
           </div>
-          <div className="activity-field">
-            <label htmlFor="demo-scenario">{translate('Demo state')}</label>
-            <select
-              id="demo-scenario"
-              value={scenario === 'unavailable' ? 'error' : scenario}
-              onChange={(event) =>
-                updateParams(
-                  'demo',
-                  event.target.value === 'normal' ? '' : event.target.value,
-                  true
-                )
-              }
-            >
-              <option value="normal">{translate('Normal')}</option>
-              <option value="empty">{translate('Empty')}</option>
-              <option value="error">{translate('Service error')}</option>
-            </select>
-          </div>
+          {!useHttp && (
+            <div className="activity-field">
+              <label htmlFor="demo-scenario">{translate('Demo state')}</label>
+              <select
+                id="demo-scenario"
+                value={scenario === 'unavailable' ? 'error' : scenario}
+                onChange={(event) =>
+                  updateParams(
+                    'demo',
+                    event.target.value === 'normal' ? '' : event.target.value,
+                    true
+                  )
+                }
+              >
+                <option value="normal">{translate('Normal')}</option>
+                <option value="empty">{translate('Empty')}</option>
+                <option value="error">{translate('Service error')}</option>
+              </select>
+            </div>
+          )}
         </div>
         <p className="activity-count" role="status" aria-live="polite">
           {localize(

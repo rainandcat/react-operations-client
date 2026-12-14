@@ -1,3 +1,4 @@
+import { format, resolveConfig } from 'prettier';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -25,7 +26,10 @@ for (const locale of locales) {
   }
   await writeFile(
     new URL(`${locale}.json`, output),
-    JSON.stringify({ ...english, ...messages }, null, 2) + '\n'
+    await format(JSON.stringify({ ...english, ...messages }), {
+      ...(await resolveConfig('package.json')),
+      parser: 'json'
+    })
   );
 }
 console.log(`Validated ${locales.length} locale bundles; English fallbacks merged at build time.`);
