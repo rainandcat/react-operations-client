@@ -1,3 +1,4 @@
+import { useHttp } from '@/services/httpTransport';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useClientSession } from '@/features/auth/sessionStore';
 import { ApiRequestError } from '@/services/apiTypes';
@@ -38,18 +39,20 @@ export default function WalletOverviewPage() {
             <p className="eyebrow">Fictional snapshot</p>
             <h2>Account at a glance</h2>
           </div>
-          <div className="activity-field">
-            <label htmlFor="overview-demo">Demo state</label>
-            <select
-              id="overview-demo"
-              value={scenario === 'unavailable' ? 'error' : scenario}
-              onChange={(event) => setScenario(event.target.value)}
-            >
-              <option value="normal">Normal</option>
-              <option value="empty">Empty</option>
-              <option value="error">Service error</option>
-            </select>
-          </div>
+          {!useHttp && (
+            <div className="activity-field">
+              <label htmlFor="overview-demo">Demo state</label>
+              <select
+                id="overview-demo"
+                value={scenario === 'unavailable' ? 'error' : scenario}
+                onChange={(event) => setScenario(event.target.value)}
+              >
+                <option value="normal">Normal</option>
+                <option value="empty">Empty</option>
+                <option value="error">Service error</option>
+              </select>
+            </div>
+          )}
         </div>
         {query.isPending && (
           <p className="activity-message" role="status">

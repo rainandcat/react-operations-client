@@ -1,3 +1,4 @@
+import { httpRead, useHttp } from '@/services/httpTransport';
 import { type ApiResponse } from '@/services/apiTypes';
 import { runMockRequest, type MockScenario } from '@/services/mockTransport';
 import type { AccountOverview } from './types';
@@ -14,6 +15,7 @@ export async function getAccountOverview(
   signal: AbortSignal,
   scenario: MockScenario = 'normal'
 ): Promise<ApiResponse<AccountOverview | null>> {
+  if (useHttp) return httpRead('/wallet/overview', signal);
   await runMockRequest(signal, scenario);
   return { data: scenario === 'empty' ? null : overview, updatedAt: overview.updatedAt };
 }

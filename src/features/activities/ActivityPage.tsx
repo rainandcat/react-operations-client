@@ -1,3 +1,4 @@
+import { useHttp } from '@/services/httpTransport';
 import { useEffect } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ApiRequestError } from '@/services/apiTypes';
@@ -95,24 +96,26 @@ export default function ActivityPage() {
               <option value="oldest">Oldest first</option>
             </select>
           </div>
-          <div className="activity-field">
-            <label htmlFor="demo-scenario">Demo state</label>
-            <select
-              id="demo-scenario"
-              value={scenario === 'unavailable' ? 'error' : scenario}
-              onChange={(event) =>
-                updateParams(
-                  'demo',
-                  event.target.value === 'normal' ? '' : event.target.value,
-                  true
-                )
-              }
-            >
-              <option value="normal">Normal</option>
-              <option value="empty">Empty</option>
-              <option value="error">Service error</option>
-            </select>
-          </div>
+          {!useHttp && (
+            <div className="activity-field">
+              <label htmlFor="demo-scenario">Demo state</label>
+              <select
+                id="demo-scenario"
+                value={scenario === 'unavailable' ? 'error' : scenario}
+                onChange={(event) =>
+                  updateParams(
+                    'demo',
+                    event.target.value === 'normal' ? '' : event.target.value,
+                    true
+                  )
+                }
+              >
+                <option value="normal">Normal</option>
+                <option value="empty">Empty</option>
+                <option value="error">Service error</option>
+              </select>
+            </div>
+          )}
         </div>
         <p className="activity-count" role="status" aria-live="polite">
           {query.isFetching

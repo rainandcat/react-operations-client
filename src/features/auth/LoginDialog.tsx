@@ -1,3 +1,5 @@
+import { useHttp } from '@/services/httpTransport';
+import { login } from './httpSession';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { authenticateDemoClient } from './demoAuth';
@@ -18,8 +20,9 @@ export function safeDestination(value: string | null): string | null {
     : null;
 }
 export function LoginDialog() {
-  const [account, setAccount] = useState('member@demo.invalid');
+  const [account, setAccount] = useState(useHttp ? 'member1' : 'member@demo.invalid');
   const [passcode, setPasscode] = useState('');
+  const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   const accountInput = useRef<HTMLInputElement>(null);
@@ -49,8 +52,21 @@ export function LoginDialog() {
   function cancel() {
     navigate(background, { replace: true });
   }
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
+    if (useHttp) {
+      setPending(true);
+      setError('');
+      try {
+        signIn(await login(account, passcode));
+      } catch {
+        setError('Unable to sign in. Check your account and passcode.');
+      } finally {
+        setPending(false);
+      }
+      return;
+    }
     const next = authenticateDemoClient(account, passcode);
     if (!next) {
       setError('Use member@demo.invalid and passcode demo123.');
@@ -102,7 +118,7 @@ export function LoginDialog() {
         <input
           ref={accountInput}
           id="account"
-          type="email"
+          type={useHttp ? 'text' : 'email'}
           autoComplete="username"
           value={account}
           onChange={(event) => {
@@ -130,15 +146,19 @@ export function LoginDialog() {
             {error}
           </p>
         )}
-        <button type="submit" className="button button-primary">
+        <button type="submit" disabled={pending} className="button button-primary">
           Enter demo
         </button>
       </form>
-      <p className="demo-hint">
-        Account: <strong>member@demo.invalid</strong>
-        <br />
-        Passcode: <strong>demo123</strong>
-      </p>
+      {useHttp ? (
+        <p className="demo-hint">Demo accounts: member1, member2</p>
+      ) : (
+        <p className="demo-hint">
+          Account: <strong>member@demo.invalid</strong>
+          <br />
+          Passcode: <strong>demo123</strong>
+        </p>
+      )}
     </dialog>
   );
 }
