@@ -1,3 +1,7 @@
+import { useContext, useState } from 'react';
+import { QueryClientContext } from '@tanstack/react-query';
+import { useHttp } from '@/services/httpTransport';
+import { logout } from '@/features/auth/httpSession';
 import { LanguageSelector } from '@/i18n/LanguageSelector';
 import { translate, localize, useLocale } from '@/i18n';
 import { Suspense, useEffect } from 'react';
@@ -30,7 +34,33 @@ export function ClientLayout() {
     params.delete('returnTo');
     navigate(location.pathname + `?${params}` + location.hash);
   }
-  function handleSignOut() {
+
+  const queryClient = useContext(QueryClientContext);
+  const [logoutError, setLogoutError] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  async function handleSignOut() {
+    if (loggingOut) return;
+    if (useHttp) {
+      setLoggingOut(true);
+      setLogoutError(false);
+      try {
+        await logout();
+      } catch (error) {
+        if (!(
+          error &&
+          typeof error === 'object' &&
+          'code' in error &&
+          error.code === 'UNAUTHORIZED'
+        )) {
+          setLogoutError(true);
+          return;
+        }
+      } finally {
+        setLoggingOut(false);
+      }
+      await queryClient?.cancelQueries();
+      queryClient?.clear();
+    }
     signOut();
     navigate('/', { replace: true });
   }
@@ -60,7 +90,12 @@ export function ClientLayout() {
         </nav>
         <LanguageSelector />
         {session ? (
-          <button className="text-button" type="button" onClick={handleSignOut}>
+          <button
+            className="text-button"
+            type="button"
+            onClick={handleSignOut}
+            disabled={loggingOut}
+          >
             {translate('Sign out')}
           </button>
         ) : (
@@ -77,7 +112,10 @@ export function ClientLayout() {
             </p>
           }
         >
-          <Outlet />
+          <>
+            {logoutError && <p role="alert">Unable to sign out. Try again.</p>}
+            <Outlet />
+          </>
         </Suspense>
       </main>
       <footer className="client-footer">

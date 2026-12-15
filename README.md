@@ -18,7 +18,7 @@ Open BTC/USDT from the fixed watchlist, then switch to ETH/USDT and compare the 
 
 ## Member demo
 
-Open **Wallet** or **Activity** and sign in with the fictional account `member@demo.invalid` and passcode `demo123`. The same session can open Notifications and Preferences. The demo uses mock account data and has no connection to a personal exchange account.
+In the standalone demo, open **Wallet** or **Activity** and sign in with the fictional account `member@demo.invalid` and passcode `demo123`. The same session can open Notifications and Preferences. The demo uses mock account data and has no connection to a personal exchange account.
 
 開啟錢包或活動頁，以公開虛構帳號登入。同一工作階段可查看通知與偏好設定。
 
@@ -39,14 +39,14 @@ Open **Wallet** or **Activity** and sign in with the fictional account `member@d
 | [Manager](https://github.com/rainandcat/react-operations-manager) | Customer operations and reviews · 客戶查詢與審核  | [Demo login](https://react-operations-manager.vercel.app/login)                         |
 | [Backend](https://github.com/rainandcat/operations-backend)       | Review API and Worker · 審核 API 與背景服務       | [API reference](https://github.com/rainandcat/operations-backend/blob/main/docs/api.md) |
 
-| Mode · 模式             | Data source · 資料來源                                                                                                                                                |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Live market · 即時行情  | Client home reads public Binance REST and WebSocket feeds. Availability depends on connectivity. · 瀏覽器直連公開行情，受網路可用性影響。                             |
-| Fixed market · 固定行情 | Client `/?mode=demo` uses bundled fixtures. · 明確選用內建資料。                                                                                                      |
-| Standalone · 公開展示   | Each React demo uses its own fictional accounts and records. · 兩站各自模擬帳戶與業務資料。                                                                           |
-| Integrated · 本機整合   | Use both React integration branches with `VITE_OPERATIONS_API=true`, local ASP.NET Core, SQL Server and the Worker. · 兩站透過本機 API 共用資料，行情模式可獨立切換。 |
+| Mode · 模式             | Data source · 資料來源                                                                                                                                            |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Live market · 即時行情  | Client home reads public Binance REST and WebSocket feeds. Availability depends on connectivity. · 瀏覽器直連公開行情，受網路可用性影響。                         |
+| Fixed market · 固定行情 | Client `/?mode=demo` uses bundled fixtures. · 明確選用內建資料。                                                                                                  |
+| Standalone · 公開展示   | Each React demo uses its own fictional accounts and records. · 兩站各自模擬帳戶與業務資料。                                                                       |
+| Integrated · 本機整合   | Run both React apps from `main` with `VITE_OPERATIONS_API=true`, local ASP.NET Core, SQL Server and the Worker. · 兩站透過本機 API 共用資料，行情模式可獨立切換。 |
 
-[Client integration branch](https://github.com/rainandcat/react-operations-client/tree/integration/operations-http) · [Manager integration branch](https://github.com/rainandcat/react-operations-manager/tree/integration/operations-http) · [Local HTTPS, proxy and walkthrough](https://github.com/rainandcat/operations-backend#%E9%80%A3%E6%8E%A5%E5%85%A9%E5%80%8B-react-%E7%B6%B2%E7%AB%99)
+[Client integration branch](https://github.com/rainandcat/react-operations-client/tree/integration/operations-http) · [Manager integration branch](https://github.com/rainandcat/react-operations-manager/tree/integration/operations-http) · [Backend HTTPS, proxy and walkthrough](https://github.com/rainandcat/operations-backend#%E9%80%A3%E6%8E%A5%E5%85%A9%E5%80%8B-react-%E7%B6%B2%E7%AB%99)
 
 ```mermaid
 flowchart LR
@@ -123,6 +123,14 @@ npm run dev
 ```
 
 Open `/?mode=demo` or select **Fixed demonstration** in Market data. Live mode needs browser access to `data-api.binance.vision` and `data-stream.binance.vision`. The demo session uses session storage and display preferences use local storage. Canceling sign-in clears the requested protected destination. See the [product spec](docs/PRODUCT_SPEC.md) for routes and account behavior.
+
+### Local API mode · 本機 HTTP 整合
+
+Both React apps now support the HTTP adapter on `main`. After `npm ci`, start the Operations API, SQL Server and Worker. Set `VITE_OPERATIONS_API=true` for both apps, configure a trusted localhost PFX via `OPERATIONS_DEV_TLS_PFX` and `OPERATIONS_DEV_TLS_PASSWORD`, then run `npm run dev` in each app. Vite proxies `/api` to `http://127.0.0.1:5080` by default. See the [backend HTTPS and proxy setup](https://github.com/rainandcat/operations-backend#%E9%80%A3%E6%8E%A5%E5%85%A9%E5%80%8B-react-%E7%B6%B2%E7%AB%99) for the certificate and proxy details.
+
+Use the backend seed accounts in HTTP mode. A committed review decision persists across reloads and creates a notification for the affected member. Leave the flag unset for the standalone mock demo.
+
+兩站的 `main` 都支援本機 HTTP 模式。請使用後端種子帳號。審核決策重新整理後仍保留，受影響的會員會收到通知。
 
 ## Verification
 

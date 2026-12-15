@@ -1,3 +1,4 @@
+import { httpRead, useHttp, queryPath } from '@/services/httpTransport';
 import { ApiRequestError, type PaginatedResponse } from '@/services/apiTypes';
 import { runMockRequest, type MockScenario } from '@/services/mockTransport';
 import type { ClientNotification, NotificationSearchParams } from './types';
@@ -50,6 +51,7 @@ export async function listNotifications(
   signal: AbortSignal,
   scenario: MockScenario = 'normal'
 ): Promise<PaginatedResponse<ClientNotification>> {
+  if (useHttp) return httpRead(queryPath('/notifications', params), signal);
   if (
     !Number.isInteger(params.page) ||
     params.page < 1 ||

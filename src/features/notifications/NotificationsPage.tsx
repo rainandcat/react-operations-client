@@ -1,3 +1,4 @@
+import { useHttp } from '@/services/httpTransport';
 import { formatDate } from '@/i18n';
 import { translate, localize, useLocale } from '@/i18n';
 import { useEffect } from 'react';
@@ -70,24 +71,26 @@ export default function NotificationsPage() {
               ))}
             </select>
           </div>
-          <div className="activity-field">
-            <label htmlFor="notification-demo">{translate('Demo state')}</label>
-            <select
-              id="notification-demo"
-              value={scenario === 'unavailable' ? 'error' : scenario}
-              onChange={(event) =>
-                updateParams(
-                  'demo',
-                  event.target.value === 'normal' ? '' : event.target.value,
-                  true
-                )
-              }
-            >
-              <option value="normal">{translate('Normal')}</option>
-              <option value="empty">{translate('Empty')}</option>
-              <option value="error">{translate('Service error')}</option>
-            </select>
-          </div>
+          {!useHttp && (
+            <div className="activity-field">
+              <label htmlFor="notification-demo">{translate('Demo state')}</label>
+              <select
+                id="notification-demo"
+                value={scenario === 'unavailable' ? 'error' : scenario}
+                onChange={(event) =>
+                  updateParams(
+                    'demo',
+                    event.target.value === 'normal' ? '' : event.target.value,
+                    true
+                  )
+                }
+              >
+                <option value="normal">{translate('Normal')}</option>
+                <option value="empty">{translate('Empty')}</option>
+                <option value="error">{translate('Service error')}</option>
+              </select>
+            </div>
+          )}
         </div>
         <p className="activity-count" role="status" aria-live="polite">
           {localize(

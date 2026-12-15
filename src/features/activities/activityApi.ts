@@ -1,3 +1,4 @@
+import { httpRead, useHttp, queryPath } from '@/services/httpTransport';
 import { ApiRequestError, type ApiResponse, type PaginatedResponse } from '@/services/apiTypes';
 import { runMockRequest, type MockScenario } from '@/services/mockTransport';
 import type { ActivitySearchParams, ClientActivity } from './types';
@@ -74,6 +75,7 @@ export async function listActivities(
   signal: AbortSignal,
   scenario: MockScenario = 'normal'
 ): Promise<PaginatedResponse<ClientActivity>> {
+  if (useHttp) return httpRead(queryPath('/activities', params), signal);
   if (
     !Number.isInteger(params.page) ||
     params.page < 1 ||
@@ -108,6 +110,7 @@ export async function getActivity(
   activityId: string,
   signal: AbortSignal
 ): Promise<ApiResponse<ClientActivity>> {
+  if (useHttp) return httpRead('/activities/' + encodeURIComponent(activityId), signal);
   await runMockRequest(signal);
   const activity = activities.find((item) => item.id === activityId);
   if (!activity) throw new ApiRequestError('NOT_FOUND', 'This fictional activity does not exist.');
